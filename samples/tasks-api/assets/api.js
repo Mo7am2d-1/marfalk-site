@@ -16,11 +16,12 @@
   function err(status, msg) { return { status: status, json: { error: msg } }; }
   function ok(status, json, extra) { return { status: status, json: json, headers: extra || {} }; }
 
+  function realDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; }
   function validate(b, partial) {
     var out = {};
-    if (!partial || "title" in b) { var t = String(b.title == null ? "" : b.title).trim(); if (!t) return err(400, "title is required"); if (t.length > 120) return err(400, "title must be 120 characters or fewer"); out.title = t; }
+    if (!partial || "title" in b) { if (b.title != null && typeof b.title !== "string") return err(400, "title must be a string"); var t = String(b.title == null ? "" : b.title).trim(); if (!t) return err(400, "title is required"); if (t.length > 120) return err(400, "title must be 120 characters or fewer"); out.title = t; }
     if ("priority" in b) { if (PRI.indexOf(b.priority) === -1) return err(400, "priority must be one of low, med, high"); out.priority = b.priority; }
-    if ("due" in b) { if (b.due !== null && !/^\d{4}-\d{2}-\d{2}$/.test(String(b.due))) return err(400, "due must be YYYY-MM-DD or null"); out.due = b.due; }
+    if ("due" in b) { if (b.due !== null && !realDate(b.due)) return err(400, "due must be a real date as YYYY-MM-DD, or null"); out.due = b.due; }
     if ("tags" in b) { if (!Array.isArray(b.tags) || b.tags.length > 5 || b.tags.some(function (x) { return typeof x !== "string" || !x.trim(); })) return err(400, "tags must be up to 5 non-empty strings"); out.tags = b.tags.map(function (x) { return x.trim().toLowerCase(); }); }
     if ("done" in b) { if (typeof b.done !== "boolean") return err(400, "done must be true or false"); out.done = b.done; }
     return { fields: out };
@@ -47,6 +48,7 @@
       return ok(200, { tasks: r.slice((pg - 1) * lim, pg * lim), count: total, page: pg, pages: Math.max(1, Math.ceil(total / lim)) }, { "X-Total-Count": String(total) });
     }
     if (p === "/api/tasks" && method === "POST") {
+      if (body !== null && body !== undefined && (typeof body !== "object" || Array.isArray(body))) return err(400, "body must be a JSON object");
       var v = validate(body || {}, false); if (!v.fields) return v;
       var task = { id: db.next++, title: v.fields.title, done: false, priority: v.fields.priority || "med", due: v.fields.due || null, tags: v.fields.tags || [] };
       db.tasks.push(task); save(); return ok(201, task, { Location: "/api/tasks/" + task.id });
@@ -57,8 +59,9 @@
       if (method === "GET") return ok(200, t);
       if (method === "DELETE") { db.tasks = db.tasks.filter(function (x) { return x.id !== id; }); save(); return { status: 204, json: null, headers: {} }; }
       if (method === "PATCH") {
+        if (body !== null && body !== undefined && (typeof body !== "object" || Array.isArray(body))) return err(400, "body must be a JSON object");
         var b = body || {};
-        if (!Object.keys(b).length) { t.done = !t.done; save(); return ok(200, t); }
+        if (!Object.keys(b).length) return err(400, "send at least one field to update");
         var v2 = validate(b, true); if (!v2.fields) return v2;
         Object.keys(v2.fields).forEach(function (k) { t[k] = v2.fields[k]; }); save(); return ok(200, t);
       }

@@ -14,9 +14,14 @@ TASKS = [
 NEXT = [4]
 PRI = ["low", "med", "high"]; RANK = {p: i for i, p in enumerate(PRI)}
 
+def real_date(v):
+    try: datetime.date.fromisoformat(str(v)); return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)))
+    except ValueError: return False
+
 def validate(b, partial):
     out = {}
     if not partial or "title" in b:
+        if b.get("title") is not None and not isinstance(b.get("title"), str): return None, (400, "title must be a string")
         t = str(b.get("title") or "").strip()
         if not t: return None, (400, "title is required")
         if len(t) > 120: return None, (400, "title must be 120 characters or fewer")
@@ -25,7 +30,7 @@ def validate(b, partial):
         if b["priority"] not in PRI: return None, (400, "priority must be one of low, med, high")
         out["priority"] = b["priority"]
     if "due" in b:
-        if b["due"] is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(b["due"])): return None, (400, "due must be YYYY-MM-DD or null")
+        if b["due"] is not None and not real_date(b["due"]): return None, (400, "due must be a real date as YYYY-MM-DD, or null")
         out["due"] = b["due"]
     if "tags" in b:
         g = b["tags"]
@@ -37,6 +42,7 @@ def validate(b, partial):
     return out, None
 
 def route(method, url, body):
+    if body is not None and not isinstance(body, dict): return 400, {"error": "body must be a JSON object"}
     u = urlparse(url); p = u.path.rstrip("/"); q = {k: v[0] for k, v in parse_qs(u.query).items()}
     if p == "/api/health" and method == "GET": return 200, {"status": "ok", "service": "marfalk-sample-tasks-api", "version": "2.0"}
     if p == "/api/stats" and method == "GET":
@@ -72,7 +78,7 @@ def route(method, url, body):
         if method == "DELETE": TASKS.remove(t); return 204, None
         if method == "PATCH":
             b = body or {}
-            if not b: t["done"] = not t["done"]; return 200, t
+            if not b: return 400, {"error": "send at least one field to update"}
             f, e = validate(b, True)
             if e: return e[0], {"error": e[1]}
             t.update(f); return 200, t

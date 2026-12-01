@@ -27,7 +27,9 @@
       low: "Low", med: "Medium", high: "High", all: "All tasks", open: "Open", doneF: "Done", doneBtn: "Done", undo: "Undo", del: "Delete",
       stats: function (s) { return s.open + " open · " + s.done + " done" + (s.overdue ? " · " + s.overdue + " overdue" : ""); }, overdue: "Overdue · ", invalidJson: "The body is not valid JSON.", resetDone: "Data reset." }
   };
+  var ERR_AR = { "title is required": "العنوان مطلوب.", "title must be a string": "العنوان لازم يكون نص.", "title must be 120 characters or fewer": "العنوان لازم يكون 120 حرف أو أقل.", "priority must be one of low, med, high": "الأولوية لازم تكون low أو med أو high.", "due must be a real date as YYYY-MM-DD, or null": "التاريخ لازم يكون تاريخ حقيقي بصيغة YYYY-MM-DD." };
   function t(k) { return T[lang][k]; }
+  function errText(e) { return lang === "ar" && ERR_AR[e] ? ERR_AR[e] : e; }
 
   function curlOf() {
     var m = $("#method").value, p = $("#path").value.trim() || "/", b = $("#body").value.trim();
@@ -91,7 +93,7 @@
     document.title = (lang === "ar" ? "واجهة اختبار الـ API" : "API console") + " | " + (lang === "ar" ? "نموذج من مارفالك" : "A Marfalk sample");
     var np = $("#nPri"), v = np.value || "med"; np.innerHTML = ""; ["low", "med", "high"].forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = t(k); np.appendChild(o); }); np.value = v;
     var bf = $("#bf"), cv = bf.value || "all"; bf.innerHTML = ""; [["all", "all"], ["open", "open"], ["done", "doneF"]].forEach(function (a) { var o = document.createElement("option"); o.value = a[0]; o.textContent = t(a[1]); bf.appendChild(o); }); bf.value = cv;
-    renderEps(); curlOf(); refresh();
+    $("#addErr").textContent = ""; renderEps(); curlOf(); refresh();
   }
   $("#send").addEventListener("click", send);
   ["method", "path", "body"].forEach(function (id) { $("#" + id).addEventListener("input", curlOf); });
@@ -101,7 +103,7 @@
   $("#bq").addEventListener("input", refresh); $("#bf").addEventListener("change", refresh);
   $("#addForm").addEventListener("submit", function (e) {
     e.preventDefault(); var body = { title: $("#nTitle").value, priority: $("#nPri").value }; if ($("#nDue").value) body.due = $("#nDue").value;
-    window.TasksAPI.request("POST", "/api/tasks", body).then(function (r) { $("#addErr").textContent = r.status === 201 ? "" : r.json.error; if (r.status === 201) { $("#nTitle").value = ""; } show(r, "POST", "/api/tasks"); refresh(); });
+    window.TasksAPI.request("POST", "/api/tasks", body).then(function (r) { $("#addErr").textContent = r.status === 201 ? "" : errText(r.json.error); if (r.status === 201) { $("#nTitle").value = ""; } show(r, "POST", "/api/tasks"); refresh(); });
   });
   $("#year").textContent = new Date().getFullYear();
   $("#body").value = EX[3][2]; $("#method").value = "POST"; $("#path").value = "/api/tasks";
