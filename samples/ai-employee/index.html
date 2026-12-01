@@ -7,54 +7,55 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:#eef2f7;color:#0f1b33;display:flex;flex-direction:column}
-.demo{background:#fff4d6;color:#6b4400;font-size:12.5px;text-align:center;padding:6px 10px;line-height:1.5}
+body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:#070b1d;color:#eef2ff;display:flex;flex-direction:column}
+.demo{background:#2a1f5c;color:#e4dcff;font-size:12.5px;text-align:center;padding:6px 10px;line-height:1.5}
 .wrap{flex:1;display:flex;min-height:0;max-width:1100px;width:100%;margin:0 auto}
-.chat{flex:1;display:flex;flex-direction:column;min-width:0;background:#eef2f7}
-.head{background:#0f2a5c;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
-.av{width:40px;height:40px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
-.head b{display:block;font-size:15px}.head small{color:#b9c8e8;font-size:12px}
-.head .reset{margin-inline-start:auto;background:none;border:1px solid #5b78b5;color:#dbe6ff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
-#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:#eef2f7;background-image:radial-gradient(#dbe3ee 1px,transparent 1px);background-size:18px 18px}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0;background:#070b1d}
+.head{background:#131b45;border-bottom:1px solid #2a3670;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#070b1d}
+.head b{display:block;font-size:15px}.head small{color:#9aa7d0;font-size:12px}
+.head .langbtn{margin-inline-start:auto !important;font-weight:700}.head .reset{margin-inline-start:auto;background:none;border:1px solid #3a4a85;color:#cfd8ff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:#070b1d;background-image:radial-gradient(#131b45 1px,transparent 1px);background-size:18px 18px}
 .m{max-width:82%;padding:7px 10px 5px;border-radius:10px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word}
-.m.bot{background:#fff;color:#0f1b33;box-shadow:0 1px 2px rgba(15,42,92,.15);align-self:flex-start;border-top-right-radius:2px}
-.m.me{background:#1d4ed8;color:#fff;align-self:flex-end;border-top-left-radius:2px}
-.m .t{display:block;font-size:10.5px;color:#7a8aa6;text-align:left;margin-top:2px}
-.m.sys{align-self:center;background:#dde6f3;color:#3b4d6e;font-size:12px;max-width:92%;text-align:center}
-.card{background:#f5f8fc;color:#0f1b33;border:1px solid #cbd7e8;border-radius:10px;padding:9px 10px;margin-top:7px;white-space:normal}
+html[dir=ltr] .m.bot{border-top-right-radius:10px;border-top-left-radius:2px}html[dir=ltr] .m.me{border-top-left-radius:10px;border-top-right-radius:2px}html[dir=ltr] td,html[dir=ltr] th{text-align:left}html[dir=ltr] .m .t{text-align:right}
+.m.bot{background:#131b45;color:#eef2ff;border:1px solid #2a3670;align-self:flex-start;border-top-right-radius:2px}
+.m.me{background:#6d4fe0;color:#fff;align-self:flex-end;border-top-left-radius:2px}
+.m .t{display:block;font-size:10.5px;color:#9aa7d0;text-align:left;margin-top:2px}
+.m.sys{align-self:center;background:#1c2657;color:#b6c2ee;font-size:12px;max-width:92%;text-align:center}
+.card{background:#0b1030;color:#eef2ff;border:1px solid #2a3670;border-radius:10px;padding:9px 10px;margin-top:7px;white-space:normal}
 .card h4{font-size:14px;margin-bottom:2px}
-.card .pr{color:#1d4ed8;font-weight:700}
-.card p{font-size:12.5px;color:#46587a;line-height:1.5}
-.btn{display:inline-block;margin-top:6px;margin-inline-end:5px;background:#fff;border:1px solid #1d4ed8;color:#1d4ed8;border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer}
-.btn:active{background:#1d4ed8;color:#fff}
-.stock0{color:#b45309;font-size:12px}
+.card .pr{color:#6ee7f9;font-weight:700}
+.card p{font-size:12.5px;color:#9aa7d0;line-height:1.5}
+.btn{display:inline-block;margin-top:6px;margin-inline-end:5px;background:#0b1030;border:1px solid #22d3ee;color:#6ee7f9;border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.btn:active{background:#22d3ee;color:#070b1d}
+.stock0{color:#fbbf24;font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
-td,th{padding:4px 3px;border-bottom:1px solid #cbd7e8;text-align:right}
-th{color:#5b6e92;font-weight:400;font-size:12px}
-.tot td{font-weight:700;border-bottom:none;color:#1d4ed8}
-.handoff{border-color:#d97706;background:#fff7e6}
-.handoff h4{color:#b45309}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:7px 10px 2px;background:#eef2f7}
-.chip{flex:none;background:#fff;border:1px solid #bccbe3;color:#1e3a6e;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
-.inp{display:flex;gap:8px;padding:8px 10px;background:#fff;border-top:1px solid #d5deeb}
-.inp input{flex:1;background:#eef2f7;border:none;color:#0f1b33;border-radius:20px;padding:10px 14px;font-size:15px;outline:none;font-family:inherit}
-.inp button{background:#1d4ed8;border:none;color:#fff;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;color:#5b6e92;font-size:13px}
-.side{width:340px;background:#fff;color:#0f1b33;border-inline-start:1px solid #d5deeb;padding:14px;overflow-y:auto;font-size:13px}
-.side h3{font-size:14px;margin-bottom:8px;color:#0f2a5c}
-.side h5{font-size:12.5px;margin:12px 0 4px;color:#5b6e92;font-weight:400}
-.dec{background:#eef2f7;border-radius:8px;padding:8px;line-height:1.7}
-.dec b{color:#1d4ed8}
-.side ul{list-style:none}.side li{padding:3px 0;border-bottom:1px solid #e1e8f2;color:#46587a}
-.rules{color:#46587a;line-height:1.8}
+td,th{padding:4px 3px;border-bottom:1px solid #2a3670;text-align:right}
+th{color:#9aa7d0;font-weight:400;font-size:12px}
+.tot td{font-weight:700;border-bottom:none;color:#6ee7f9}
+.handoff{border-color:#fbbf24;background:#2a2210}
+.handoff h4{color:#fbbf24}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:7px 10px 2px;background:#070b1d}
+.chip{flex:none;background:#131b45;border:1px solid #2a3670;color:#cfd8ff;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
+.inp{display:flex;gap:8px;padding:8px 10px;background:#131b45;border-top:1px solid #2a3670}
+.inp input{flex:1;background:#0b1030;border:none;color:#eef2ff;border-radius:20px;padding:10px 14px;font-size:15px;outline:none;font-family:inherit}
+.inp button{background:#22d3ee;border:none;color:#070b1d;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
+.typing{align-self:flex-start;background:#131b45;border-radius:10px;padding:8px 12px;color:#9aa7d0;font-size:13px}
+.side{width:340px;background:#0b1030;color:#eef2ff;border-inline-start:1px solid #2a3670;padding:14px;overflow-y:auto;font-size:13px}
+.side h3{font-size:14px;margin-bottom:8px;color:#6ee7f9}
+.side h5{font-size:12.5px;margin:12px 0 4px;color:#9aa7d0;font-weight:400}
+.dec{background:#131b45;border-radius:8px;padding:8px;line-height:1.7}
+.dec b{color:#6ee7f9}
+.side ul{list-style:none}.side li{padding:3px 0;border-bottom:1px solid #1c2657;color:#9aa7d0}
+.rules{color:#9aa7d0;line-height:1.8}
 @media(max-width:820px){.side{display:none}}
 </style>
 </head>
 <body>
-<div class="demo">⚠️ نسخة تجريبية للعرض فقط · «متجر النور» نشاط خيالي وكل المنتجات والأسعار وبيانات المتجر مختلقة · مفيش واتساب حقيقي ولا عملاء حقيقيين ولا دفع</div>
+<div class="demo">⚠️ نسخة تجريبية للعرض فقط · «متجر مارفالك» نشاط خيالي وكل المنتجات والأسعار وبيانات المتجر مختلقة · مفيش واتساب حقيقي ولا عملاء حقيقيين ولا دفع</div>
 <div class="wrap">
  <div class="chat">
-  <div class="head"><div class="av">ن</div><div><b>متجر النور (تجريبي)</b><small>موظف مبيعات AI · بيرد فوراً</small></div><button class="reset" onclick="resetChat()">محادثة جديدة</button></div>
+  <div class="head"><div class="av">م</div><div><b>متجر مارفالك (تجريبي)</b><small>Marfalk · موظف مبيعات AI · بيرد فوراً</small></div><button class="reset langbtn" onclick="toggleLang()" aria-label="Language"></button><button class="reset" style="margin-inline-start:6px" onclick="resetChat()">محادثة جديدة</button></div>
   <div id="msgs"></div>
   <div class="chips" id="chips"></div>
   <form class="inp" onsubmit="return send(event)"><input id="in" placeholder="اكتب رسالتك..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form>
@@ -63,7 +64,7 @@ th{color:#5b6e92;font-weight:400;font-size:12px}
 </div>
 <script>
 /* ===== بيانات المتجر الخيالي: الموظف بيرد منها بس ===== */
-const BIZ={name:"متجر النور (تجريبي)",
+const BIZ={name:"متجر مارفالك (تجريبي)",
  products:[
  {id:"P1",name:"سماعة بلوتوث «صدى برو»",price:850,stock:14,desc:"سماعة أذن لاسلكية، بطارية 24 ساعة مع العلبة، عزل ضوضاء بسيط.",strong:["صدي","ايربودز","ايرفون","ايربود"],weak:["سماعه","سماعات","بلوتوث","لاسلكي","وايرليس"]},
  {id:"P2",name:"سماعة رأس «ستوديو»",price:1400,stock:5,desc:"سماعة رأس فوق الأذن، صوت باس قوي، بطارية 40 ساعة.",strong:["ستوديو","هيدفون","هيد فون","راس"],weak:["سماعه","سماعات","بلوتوث","لاسلكي"]},
@@ -100,8 +101,40 @@ function norm(s){
  return s;
 }
 const has=(t,list)=>list.some(w=>t.includes(norm(w)));
-const money=n=>n.toLocaleString("en-US")+" جنيه";
+const money=n=>lang==="en"?"EGP "+n.toLocaleString("en-US"):n.toLocaleString("en-US")+" جنيه";
 const L=a=>a.map(norm);
+
+
+/* ===== language ===== */
+let lang=(/^en/i.test(navigator.language||""))?"en":"ar";
+try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")lang=q}catch(e){}
+const U={
+ ar:{unavail:"⛔ غير متوفر حالياً",addq:n=>`ضيف ${n} لعرض السعر`,add:"أضف لعرض السعر",notifq:n=>`عايز موظف يكلمني عن ${n}`,notif:"كلموني لما يتوفر",
+  qtitle:"📄 عرض سعر مبدئي",th:["المنتج","العدد","السعر"],total:"إجمالي المنتجات",qnote:"الأسعار دي من قائمة المتجر. مصاريف الشحن بتتحسب حسب المحافظة (50 أو 80 جنيه) وبتتأكد مع الطلب. العرض مبدئي لحد ما موظف المبيعات يأكده معاك.",
+  b1:"اطلب موظف يأكد",b1q:"اكد الطلب",b2:"فضي العرض",b2q:"شيل كل حاجة",
+  htitle:"🤝 تم التحويل لموظف بشري",reqno:"رقم الطلب",reason:"السبب",items:n=>` · عرض السعر فيه ${n} منتج`,hnote:"هيتواصل معاك فريق المبيعات (في العرض ده التحويل شكلي فقط ولا يتم إرسال أي رسالة حقيقية).",
+  typing:"يكتب...",err:"حصلت مشكلة عندي، هحولك لموظف.",errr:"خطأ فني",
+  dev:"🧠 شاشة المطوّر: إزاي الموظف قرر",intent:"النية",conf:"الثقة",src:"المصدر",act:"الإجراء",start:"ابدأ المحادثة وهتشوف هنا ليه الموظف رد بالشكل ده.",
+  curq:"عرض السعر الحالي",empty:"فاضي",rules:"قواعد الموظف",rl:["يرد من بيانات المتجر فقط","مفيش خصومات أو أسعار من عنده","لو مش متأكد يحول لموظف بشري","يعتذر عن غير المتوفر بدون وعود"],
+  data:"بيانات المتجر (خيالية)",stockl:"مخزون",egp:"ج",
+  sys:"محادثة تجريبية. المتجر والمنتجات خيالية.",hello:"أهلاً بيك في متجر مارفالك 👋\nأنا الموظف الذكي للمتجر (نسخة تجريبية). اسألني عن المنتجات أو الشحن أو الضمان، أو قولي إيه اللي محتاجه وأجهزلك عرض سعر.",
+  chips:["إيه المنتجات المتاحة؟","عايز سماعة تحت 1000 جنيه","التوصيل بكام؟","عايز عرض سعر"],
+  banner:"⚠️ نسخة تجريبية للعرض فقط · «متجر مارفالك» نشاط خيالي وكل المنتجات والأسعار وبيانات المتجر مختلقة · مفيش واتساب حقيقي ولا عملاء حقيقيين ولا دفع",
+  title:"متجر مارفالك (تجريبي)",sub:"Marfalk · موظف مبيعات AI · بيرد فوراً",reset:"محادثة جديدة",ph:"اكتب رسالتك...",send:"إرسال",tab:"موظف مبيعات AI | عرض تجريبي - مارفالك",toggle:"EN",av:"م",loc:"ar-EG"},
+ en:{unavail:"⛔ Currently unavailable",addq:n=>`Add ${n} to quote`,add:"Add to quote",notifq:n=>`I want a person to contact me about ${n}`,notif:"Notify me when back",
+  qtitle:"📄 Draft quote",th:["Product","Qty","Price"],total:"Products total",qnote:"These prices come from the store list. Shipping (EGP 50 or 80 depending on the governorate) is confirmed with the order. The quote is a draft until a sales person confirms it with you.",
+  b1:"Ask a person to confirm",b1q:"Confirm the order",b2:"Clear quote",b2q:"Clear all items",
+  htitle:"🤝 Handed off to a person",reqno:"Request no.",reason:"Reason",items:n=>` · the quote has ${n} item${n>1?"s":""}`,hnote:"The sales team will contact you (in this demo the hand-off is simulated and no real message is sent).",
+  typing:"Typing...",err:"Something went wrong on my side, I'll pass you to a person.",errr:"Technical error",
+  dev:"🧠 Developer panel: how the assistant decided",intent:"Intent",conf:"Confidence",src:"Source",act:"Action",start:"Start the chat and you will see here why the assistant answered the way it did.",
+  curq:"Current quote",empty:"Empty",rules:"Assistant rules",rl:["Answers from store data only","No discounts or prices of its own","Hands off to a person when unsure","Apologises for unavailable items without promises"],
+  data:"Store data (fictional)",stockl:"stock",egp:"EGP",
+  sys:"Demo chat. The store and products are fictional.",hello:"Welcome to Marfalk Store 👋\nI'm the store's AI assistant (demo version). Ask me about products, shipping or warranty, or tell me what you need and I'll prepare a quote.",
+  chips:["What products do you have?","I want headphones under 1000 EGP","How much is delivery?","I want a quote"],
+  banner:"⚠️ Demo version, for display only · “Marfalk Store” is a fictional business and all products, prices and store data are invented · no real WhatsApp, no real customers, no payment",
+  title:"Marfalk Store (Demo)",sub:"Marfalk · AI sales assistant · replies instantly",reset:"New chat",ph:"Type your message...",send:"Send",tab:"AI sales assistant | Demo - Marfalk",toggle:"عربي",av:"M",loc:"en-US"}
+};
+const T=()=>U[lang];
 
 /* ===== حالة المحادثة ===== */
 let S;
@@ -138,24 +171,26 @@ function faqMatch(t){
 
 /* ===== بناء الردود ===== */
 function card(p){
- const stock=p.stock>0?"":`<div class="stock0">⛔ غير متوفر حالياً</div>`;
- const act=p.stock>0?`<span class="btn" onclick="quick('ضيف ${p.name.replace(/[«»]/g,"")} لعرض السعر')">أضف لعرض السعر</span>`:`<span class="btn" onclick="quick('عايز موظف يكلمني عن ${p.name.replace(/[«»]/g,"")}')">كلموني لما يتوفر</span>`;
+ const u=T(),nm=p.name.replace(/[«»]/g,"");
+ const stock=p.stock>0?"":`<div class="stock0">${u.unavail}</div>`;
+ const act=p.stock>0?`<span class="btn" onclick="quick('${u.addq(nm)}')">${u.add}</span>`:`<span class="btn" onclick="quick('${u.notifq(nm)}')">${u.notif}</span>`;
  return `<div class="card"><h4>${p.name}</h4><span class="pr">${money(p.price)}</span><p>${p.desc}</p>${stock}${act}</div>`;
 }
 function quoteCard(){
+ const u=T();
  const rows=S.cart.map(i=>`<tr><td>${i.p.name}</td><td>${i.q}</td><td>${money(i.p.price*i.q)}</td></tr>`).join("");
  const sum=S.cart.reduce((a,i)=>a+i.p.price*i.q,0);
- return `<div class="card"><h4>📄 عرض سعر مبدئي ${S.quoteNo}</h4><table><tr><th>المنتج</th><th>العدد</th><th>السعر</th></tr>${rows}<tr class="tot"><td colspan="2">إجمالي المنتجات</td><td>${money(sum)}</td></tr></table><p>الأسعار دي من قائمة المتجر. مصاريف الشحن بتتحسب حسب المحافظة (50 أو 80 جنيه) وبتتأكد مع الطلب. العرض مبدئي لحد ما موظف المبيعات يأكده معاك.</p><span class="btn" onclick="quick('اكد الطلب')">اطلب موظف يأكد</span><span class="btn" onclick="quick('شيل كل حاجة')">فضي العرض</span></div>`;
+ return `<div class="card"><h4>${u.qtitle} ${S.quoteNo}</h4><table><tr><th>${u.th[0]}</th><th>${u.th[1]}</th><th>${u.th[2]}</th></tr>${rows}<tr class="tot"><td colspan="2">${u.total}</td><td>${money(sum)}</td></tr></table><p>${u.qnote}</p><span class="btn" onclick="quick('${u.b1q}')">${u.b1}</span><span class="btn" onclick="quick('${u.b2q}')">${u.b2}</span></div>`;
 }
 function handoffCard(reason){
- S.handoffs++;
+ const u=T();S.handoffs++;
  const id="H-"+(1000+S.handoffs*7);
- const items=S.cart.length?` · عرض السعر فيه ${S.cart.length} منتج`:"";
- return `<div class="card handoff"><h4>🤝 تم التحويل لموظف بشري</h4><p>رقم الطلب: ${id}<br>السبب: ${reason}${items}<br>هيتواصل معاك فريق المبيعات (في العرض ده التحويل شكلي فقط ولا يتم إرسال أي رسالة حقيقية).</p></div>`;
+ const items=S.cart.length?u.items(S.cart.length):"";
+ return `<div class="card handoff"><h4>${u.htitle}</h4><p>${u.reqno}: ${id}<br>${u.reason}: ${reason}${items}<br>${u.hnote}</p></div>`;
 }
 function setLog(intent,conf,source,action){S.log={intent,conf,source,action}}
 
-function reply(raw){
+function replyAr(raw){
  const t=norm(raw);
  const out={html:"",chips:[]};
  const chipsDefault=["إيه المنتجات المتاحة؟","عايز سماعة تحت 1000 جنيه","التوصيل بكام؟","عايز عرض سعر"];
@@ -301,7 +336,7 @@ function reply(raw){
  // 11) ترحيب
  if(has(t,GREET)){
   setLog("ترحيب",0.95,"-","رد ودي");
-  out.html="أهلاً بيك في متجر النور 👋\nأنا الموظف الذكي للمتجر. أقدر أرشحلك منتج، أجاوب عن الشحن والدفع والضمان، وأجهزلك عرض سعر. تحب نبدأ بإيه؟";
+  out.html="أهلاً بيك في متجر مارفالك 👋\nأنا الموظف الذكي للمتجر. أقدر أرشحلك منتج، أجاوب عن الشحن والدفع والضمان، وأجهزلك عرض سعر. تحب نبدأ بإيه؟";
   out.chips=chipsDefault;return out;
  }
  // 12) مش واثق: تحويل بدل التخمين
@@ -311,9 +346,197 @@ function reply(raw){
  out.chips=chipsDefault;return out;
 }
 
+
+/* ===== English version: same logic, English data and keywords ===== */
+const BIZ_EN={name:"Marfalk Store (Demo)",
+ products:[
+ {id:"P1",name:"Sada Pro Bluetooth earbuds",price:850,stock:14,desc:"Wireless earbuds, 24 hours of battery with the case, light noise reduction.",strong:["sada","earbuds","airpods","earphones","buds"],weak:["bluetooth","wireless","headphones"]},
+ {id:"P2",name:"Studio over-ear headphones",price:1400,stock:5,desc:"Over-ear headphones, strong bass, 40 hours of battery.",strong:["studio","headphones","over-ear","over ear"],weak:["bluetooth","wireless"]},
+ {id:"P3",name:"Flash 33W fast charger",price:320,stock:30,desc:"Wall charger with a USB-C port, fast charging, 3 months warranty.",strong:["flash","charger","wall charger"],weak:["fast","charging","watt","33w"]},
+ {id:"P4",name:"USB-C cable (1 m)",price:120,stock:60,desc:"Strong braided cable, supports fast charging and data transfer.",strong:["cable","cord"],weak:["usb","usb-c","type-c"]},
+ {id:"P5",name:"Battery+ 10000 mAh power bank",price:650,stock:9,desc:"10000 mAh portable battery, two USB ports.",strong:["power bank","powerbank","battery+","battery","portable charger"],weak:["power"]},
+ {id:"P6",name:"Shield phone case",price:180,stock:22,desc:"Shock-resistant silicone case, available for most popular phone models.",strong:["case","cover","shield","protector"],weak:["phone"]},
+ {id:"P7",name:"Car phone holder",price:150,stock:18,desc:"Air-vent mount holder, rotates 360 degrees.",strong:["holder","mount","stand","car"],weak:["phone"]},
+ {id:"P8",name:"Naghm portable speaker",price:1100,stock:0,desc:"Splash-resistant Bluetooth speaker, 12 hours of battery.",strong:["naghm","speaker"],weak:["sound","bluetooth"]}
+ ],
+ faq:[
+ {id:"hours",q:"Opening hours",keys:["opening hours","hours","open","opens","close","closes","closing","working hours","business hours"],a:"We take orders in chat 24 hours. Branch pickup and delivery run 10 AM to 10 PM, Saturday to Thursday. Friday is closed."},
+ {id:"ship",q:"Shipping and delivery",keys:["shipping","delivery","deliver","ship","governorate","cairo","giza","alexandria","fees"],a:"Delivery inside Cairo and Giza: EGP 50, arriving in 1 to 2 working days.\nOther governorates: EGP 80, arriving in 2 to 4 working days."},
+ {id:"pay",q:"Payment methods",keys:["pay","payment","visa","cash","vodafone","installment","installments","card","cash on delivery"],a:"Available: cash on delivery, or Vodafone Cash before shipping. Installments are not available right now."},
+ {id:"ret",q:"Returns and exchanges",keys:["return","refund","exchange","replace","replacement","money back"],a:"Returns or exchanges within 14 days of receipt, as long as the product is in its original condition and box."},
+ {id:"war",q:"Warranty",keys:["warranty","guarantee","broken","defect","defective","repair","faulty"],a:"Devices (earbuds, headphones, power bank, speaker) have a 1 year warranty. Accessories (charger, cable, case, holder) have 3 months."},
+ {id:"addr",q:"Address",keys:["address","where are you","location","branch","pick up","pickup"],a:"Demo address: an imaginary street, Cairo (invented data for the demo). Branch pickup is available after the order is confirmed."}
+ ],
+ discountWords:["discount","last price","best price","negotiate","coupon","promo","promo code","special offer","cheaper","lower the price","reduce the price","for free","free","wholesale","bulk","sale","deal"],
+ humanWords:["human","agent","person","manager","owner","someone","complaint","complain","problem","issue","upset","angry","late","delayed","my order","order status","track","tracking","representative","staff"]
+};
+const ADD_EN=["add","take","buy","purchase","get me","place","book"];
+const QUOTE_EN=["quote","quotation","invoice","total","my bill","calculate"];
+const GREET_EN=["hi","hello","hey","good morning","good evening","good afternoon","greetings","howdy"];
+const THANKS_EN=["thanks","thank you","thx","appreciate","cheers"];
+const WORDNUM_EN={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+function normEn(s){return String(s).toLowerCase().replace(/['\u2019]/g,"").replace(/[?!.,;:"()\u00ab\u00bb]/g," ").replace(/\s+/g," ").trim()}
+const wre=k=>new RegExp("(^|\\s)"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(s|es)?(\\s|$)");
+const hasw=(t,list)=>list.some(k=>wre(k).test(t));
+function scoreEn(t){
+ return BIZ_EN.products.map(p=>{let sc=0;p.strong.forEach(k=>{if(wre(k).test(t))sc+=3});p.weak.forEach(k=>{if(wre(k).test(t))sc+=1});return {p,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+}
+function budgetEn(t){
+ let m=t.match(/(?:under|below|less than|up to|upto|within|budget|max|around)\s*(?:egp|le)?\s*(\d{2,5})/);
+ if(m)return +m[1];
+ m=t.match(/(\d{2,5})\s*(?:egp|le|pounds)\b/);return m?+m[1]:null;
+}
+function qtyEn(t){
+ let m=t.match(/(?:^|\s)(\d{1,2})\s*(?:x|pcs|pieces|units|items|of)(?:\s|$)/);
+ if(m)return +m[1];
+ for(const w in WORDNUM_EN){if(new RegExp("(^|\\s)"+w+"(\\s|$)").test(t))return WORDNUM_EN[w]}
+ m=t.match(/(?:^|\s)(\d{1,2})(?:\s|$)/);
+ if(m&&+m[1]>0&&+m[1]<=20)return +m[1];
+ return 1;
+}
+function faqEn(t){
+ let best=null,bs=0;
+ BIZ_EN.faq.forEach(f=>{let sc=0;f.keys.forEach(k=>{if(wre(k).test(t))sc+=k.includes(" ")?2:1});if(sc>bs){bs=sc;best=f}});
+ return bs>0?{f:best,sc:bs}:null;
+}
+function nq(){return "Q-"+(2000+Math.floor(Math.random()*900))}
+function replyEn(raw){
+ const t=normEn(raw);
+ const out={html:"",chips:[]};
+ const chipsDefault=["What products do you have?","I want headphones under 1000 EGP","How much is delivery?","I want a quote"];
+ if(hasw(t,BIZ_EN.discountWords)){
+  setLog("Discount / negotiation request",0.95,"Policy: no discount promises","Hand off to a person");
+  out.html="Our prices are the ones in the list. I can't promise a discount or a different price because that is not in my data. I'll pass you to a sales colleague to review your request."+handoffCard("Discount or price negotiation request");
+  out.chips=["Continue at the current price","I have another question"];return out;
+ }
+ if(hasw(t,BIZ_EN.humanWords)){
+  setLog("Asked for a person / complaint / order follow-up",0.9,"Outside my data (I have no order records)","Hand off to a person");
+  out.html="Sure. This needs a person with the right access and order information. I'm passing it on now."+handoffCard("Customer asked for a person, or has a problem or order follow-up");
+  out.chips=chipsDefault;return out;
+ }
+ if(/\b(remove|clear|empty|reset|cancel|delete)\b/.test(t)&&/\b(all|everything|quote|cart)\b/.test(t)){
+  S.cart=[];S.quoteNo=null;
+  setLog("Clear the quote",0.9,"Conversation state","Quote cleared");
+  out.html="Done, the quote is empty. Want me to recommend something?";out.chips=chipsDefault;return out;
+ }
+ if(hasw(t,THANKS_EN)&&t.split(" ").length<6){
+  setLog("Thanks",0.95,"-","Friendly reply");
+  out.html="You're welcome! If you need anything else, I'm here \ud83c\udf1f";out.chips=chipsDefault;return out;
+ }
+ const sc=scoreEn(t),budget=budgetEn(t),wantsAdd=hasw(t,ADD_EN),wantsQuote=hasw(t,QUOTE_EN);
+ const wantsList=/\b(products|what do you have|what do you sell|whats available|what is available|catalog|catalogue|list|what you have)\b/.test(t);
+ if(/\b(confirm|finalize|checkout|check out|proceed|go ahead)\b/.test(t)&&!sc.length){
+  if(!S.cart.length){
+   setLog("Confirm order with no quote",0.8,"Conversation state","Clarifying question");
+   out.html="There are no products in the quote yet. Tell me what you need and I'll prepare it.";out.chips=chipsDefault;return out;
+  }
+  setLog("Confirm the order",0.9,"Current quote","Hand off to confirm");
+  out.html="Okay. Confirming the order and payment is done with a sales person, who checks stock and the address. I'm sending them the full quote:"+quoteCard()+handoffCard("Confirm the order and prepare pickup details");
+  out.chips=["How much is delivery?","Payment methods"];return out;
+ }
+ if(/\b(first|1st)\b/.test(t)&&S.candidates.length&&!sc.length){
+  const p=S.candidates[0];
+  if(p.stock>0){
+   const ex=S.cart.find(i=>i.p.id===p.id);if(ex)ex.q+=1;else S.cart.push({p,q:1});
+   if(!S.quoteNo)S.quoteNo=nq();S.last=p;
+   setLog("Add the first suggestion",0.85,"Conversation state: "+p.id,"Quote updated");
+   out.html=`Done, I added ${p.name} to the quote.`+quoteCard();out.chips=["Add a cable","Confirm the order"];return out;
+  }
+ }
+ if(sc.length&&(wantsAdd||wantsQuote)){
+  const top=sc[0];
+  if(sc.length>1&&sc[1].sc===top.sc&&top.sc<3){
+   setLog("Add product (unclear)",0.5,"Product list","Clarifying question");
+   out.html="We have more than one option close to that. Which one do you mean?"+sc.slice(0,3).map(x=>card(x.p)).join("");
+   out.chips=["Sada Pro","Studio"];return out;
+  }
+  if(top.p.stock<=0){
+   setLog("Add an unavailable product",0.9,"Stock: "+top.p.name+" = 0","Apology + hand off");
+   out.html=`Sorry, ${top.p.name} is currently unavailable, and I can't promise a restock date because that is not in my data. I'll pass you to a person who can tell you when it's back.`+handoffCard("Unavailable product: "+top.p.name);
+   out.chips=["Recommend an alternative","I want another speaker"];return out;
+  }
+  const multi=sc.filter(x=>x.sc>=3&&x.p.stock>0&&x.p.id!==top.p.id);
+  if(multi.length&&!/\b(or)\b/.test(t)){
+   const group=[top].concat(multi);const lines=[];
+   group.forEach(x=>{
+    let q=1;const key=x.p.strong.find(k=>wre(k).test(t));
+    const m=key&&t.match(new RegExp("(\\d{1,2})\\s*(?:x\\s*)?"+key.replace(/[+]/g,"\\+")));
+    if(m)q=Math.min(+m[1],x.p.stock);
+    const ex=S.cart.find(i=>i.p.id===x.p.id);if(ex)ex.q+=q;else S.cart.push({p:x.p,q});
+    lines.push((q>1?q+" x ":"")+x.p.name);S.last=x.p;
+   });
+   if(!S.quoteNo)S.quoteNo=nq();
+   setLog("Add several products to the quote",0.88,"Product list: "+group.map(x=>x.p.id).join(", "),"Quote updated");
+   out.html="Done, I added: "+lines.join(" + ")+"."+quoteCard();out.chips=["How much is delivery?","Confirm the order"];return out;
+  }
+  const q=qtyEn(t);
+  if(q>top.p.stock){
+   setLog("Quantity above stock",0.9,"Stock: "+top.p.stock,"Question / hand off");
+   out.html=`We only have ${top.p.stock} of ${top.p.name} available. Do you want to take the available quantity, or should I pass you to a person to find a solution?`;
+   out.chips=[`Add ${top.p.stock} ${top.p.name}`,"Talk to a person"];return out;
+  }
+  const ex=S.cart.find(i=>i.p.id===top.p.id);if(ex)ex.q+=q;else S.cart.push({p:top.p,q});
+  S.last=top.p;if(!S.quoteNo)S.quoteNo=nq();
+  setLog("Add product to quote",0.92,"Product list: "+top.p.id+" · "+money(top.p.price),"Quote updated");
+  out.html=`Done, I added ${q>1?q+" x ":""}${top.p.name} (${money(top.p.price)}).`+quoteCard();
+  out.chips=["Add a cable","How much is delivery?","Confirm the order"];return out;
+ }
+ if(wantsQuote&&!sc.length){
+  if(S.cart.length){
+   setLog("Quote request",0.93,"Current quote","Show items");
+   out.html="Here is the current quote:"+quoteCard();out.chips=["Confirm the order","How much is delivery?"];return out;
+  }
+  if(S.last&&S.last.stock>0){
+   S.cart.push({p:S.last,q:1});S.quoteNo=nq();
+   setLog("Quote for the last product",0.8,"Conversation context: "+S.last.id,"Quote created");
+   out.html=`I prepared a quote for ${S.last.name}:`+quoteCard();out.chips=["Add a cable","Confirm the order"];return out;
+  }
+  setLog("Quote request with no products",0.7,"-","Clarifying question");
+  out.html="Sure, I'll prepare a quote. Which products do you need, and how many?";out.chips=chipsDefault;return out;
+ }
+ const fq=faqEn(t);
+ if(fq&&(!sc.length||fq.sc>=2)){
+  setLog("FAQ: "+fq.f.q,fq.sc>=2?0.9:0.78,"FAQ: "+fq.f.id,"Answer from data");
+  out.html=fq.f.a;out.chips=chipsDefault;return out;
+ }
+ if(sc.length||wantsList||budget){
+  let pool=sc.length?sc.map(x=>x.p):BIZ_EN.products.slice();
+  let filtered=budget?pool.filter(p=>p.price<=budget):pool;
+  if(budget&&!filtered.length){
+   const cheapest=pool.slice().sort((a,b)=>a.price-b.price)[0];
+   setLog("Search with a budget",0.8,"Product list","No match");
+   out.html=`We have nothing in that category under ${money(budget)}. The lowest price available: ${cheapest.name} at ${money(cheapest.price)}.`+card(cheapest);
+   out.chips=chipsDefault;return out;
+  }
+  if(!sc.length&&budget&&!wantsList)filtered=filtered.sort((a,b)=>b.price-a.price);
+  const avail=filtered.filter(p=>p.stock>0);
+  const show=(avail.length?avail:filtered).slice(0,3);
+  S.last=show[0];S.candidates=show;
+  setLog("Product search / recommendation"+(budget?" with budget "+budget:""),sc.length?0.88:0.7,"Product list: "+show.map(p=>p.id).join(", "),"Showed "+show.length+" suggestions");
+  out.html=(show.length===1?"This is the best match for you:":"These are the best matches from what we have:")+show.map(card).join("");
+  out.chips=["Add the first one to the quote","How much is delivery?","How long is the warranty?"];return out;
+ }
+ if(S.last&&/\b(this one|that one|ok|okay|sure|fine|agreed|yes)\b/.test(t)&&t.split(" ").length<6&&S.last.stock>0){
+  const p=S.last;const ex=S.cart.find(i=>i.p.id===p.id);if(!ex)S.cart.push({p,q:1});
+  if(!S.quoteNo)S.quoteNo=nq();
+  setLog("Product choice confirmed",0.8,"Conversation context: "+p.id,"Added to quote");
+  out.html=`Done, I added ${p.name} to the quote.`+quoteCard();out.chips=["Add a cable","Confirm the order"];return out;
+ }
+ if(hasw(t,GREET_EN)){
+  setLog("Greeting",0.95,"-","Friendly reply");
+  out.html="Welcome to Marfalk Store \ud83d\udc4b\nI'm the store's AI assistant. I can recommend a product, answer about shipping, payment and warranty, and prepare a quote. Where would you like to start?";
+  out.chips=chipsDefault;return out;
+ }
+ setLog("Unclear / outside my data",0.3,"No source in the data","Hand off to a person");
+ out.html="I'm not sure about that from the store data, and I don't want to guess and give you wrong information. I'll pass you to a person who can answer."+handoffCard("Question outside the store data");
+ out.chips=chipsDefault;return out;
+}
+
+function reply(raw){return lang==="en"?replyEn(raw):replyAr(raw)}
+
 /* ===== واجهة الشات ===== */
 const $=id=>document.getElementById(id);
-function time(){return new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+function time(){return new Date().toLocaleTimeString(T().loc,{hour:"2-digit",minute:"2-digit"})}
 function add(cls,html){const d=document.createElement("div");d.className="m "+cls;d.innerHTML=html+`<span class="t">${time()}</span>`;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function chips(list){$("chips").innerHTML=list.map(c=>`<span class="chip" onclick="quick(this.textContent)">${c}</span>`).join("")}
@@ -323,29 +546,41 @@ function send(e){
  if(e)e.preventDefault();
  const v=$("in").value.trim();if(!v||busy)return false;
  $("in").value="";add("me",esc(v));busy=true;
- const ty=document.createElement("div");ty.className="typing";ty.textContent="يكتب...";$("msgs").appendChild(ty);$("msgs").scrollTop=1e9;
+ const ty=document.createElement("div");ty.className="typing";ty.textContent=T().typing;$("msgs").appendChild(ty);$("msgs").scrollTop=1e9;
  setTimeout(()=>{
   ty.remove();
-  let r;try{r=reply(v)}catch(err){setLog("خطأ",0,"-","تحويل");r={html:"حصلت مشكلة عندي، هحولك لموظف."+handoffCard("خطأ فني"),chips:[]}}
+  let r;try{r=reply(v)}catch(err){setLog("خطأ",0,"-","تحويل");r={html:T().err+handoffCard(T().errr),chips:[]}}
   add("bot",r.html);chips(r.chips);side();busy=false;
  },450);
  return false;
 }
 function side(){
- const l=S.log;
+ const l=S.log,u=T();
  const sum=S.cart.reduce((a,i)=>a+i.p.price*i.q,0);
- $("side").innerHTML=`<h3>🧠 شاشة المطوّر: إزاي الموظف قرر</h3>
- <div class="dec">${l?`النية: <b>${l.intent}</b><br>الثقة: <b>${Math.round(l.conf*100)}%</b><br>المصدر: ${l.source}<br>الإجراء: <b>${l.action}</b>`:"ابدأ المحادثة وهتشوف هنا ليه الموظف رد بالشكل ده."}</div>
- <h5>عرض السعر الحالي</h5><div class="dec">${S.cart.length?S.cart.map(i=>i.q+" × "+i.p.name).join("<br>")+"<br><b>"+money(sum)+"</b>":"فاضي"}</div>
- <h5>قواعد الموظف</h5><div class="rules">✔ يرد من بيانات المتجر فقط<br>✔ مفيش خصومات أو أسعار من عنده<br>✔ لو مش متأكد يحول لموظف بشري<br>✔ يعتذر عن غير المتوفر بدون وعود</div>
- <h5>بيانات المتجر (خيالية)</h5><ul>${BIZ.products.map(p=>`<li>${p.name} · ${p.price} ج · مخزون ${p.stock}</li>`).join("")}</ul>`;
+ const P=lang==="en"?BIZ_EN.products:BIZ.products;
+ $("side").innerHTML=`<h3>${u.dev}</h3>
+ <div class="dec">${l?`${u.intent}: <b>${l.intent}</b><br>${u.conf}: <b>${Math.round(l.conf*100)}%</b><br>${u.src}: ${l.source}<br>${u.act}: <b>${l.action}</b>`:u.start}</div>
+ <h5>${u.curq}</h5><div class="dec">${S.cart.length?S.cart.map(i=>i.q+" × "+i.p.name).join("<br>")+"<br><b>"+money(sum)+"</b>":u.empty}</div>
+ <h5>${u.rules}</h5><div class="rules">${u.rl.map(x=>"✔ "+x).join("<br>")}</div>
+ <h5>${u.data}</h5><ul>${P.map(p=>`<li>${p.name} · ${p.price} ${u.egp} · ${u.stockl} ${p.stock}</li>`).join("")}</ul>`;
 }
+function applyLang(){
+ const u=T(),h=document.documentElement;
+ h.lang=lang;h.dir=lang==="en"?"ltr":"rtl";document.title=u.tab;
+ document.querySelector(".demo").textContent=u.banner;
+ document.querySelector(".av").textContent=u.av;
+ document.querySelector(".head b").textContent=u.title;
+ document.querySelector(".head small").textContent=u.sub;
+ document.querySelector(".reset").textContent=u.reset;
+ document.querySelector(".langbtn").textContent=u.toggle;
+ $("in").placeholder=u.ph;document.querySelector(".inp button").setAttribute("aria-label",u.send);
+}
+function toggleLang(){lang=lang==="en"?"ar":"en";applyLang();resetChat()}
 function resetChat(){
- fresh();$("msgs").innerHTML="";
- add("sys","محادثة تجريبية. المتجر والمنتجات خيالية.");
- add("bot","أهلاً بيك في متجر النور 👋\nأنا الموظف الذكي للمتجر (نسخة تجريبية). اسألني عن المنتجات أو الشحن أو الضمان، أو قولي إيه اللي محتاجه وأجهزلك عرض سعر.");
- chips(["إيه المنتجات المتاحة؟","عايز سماعة تحت 1000 جنيه","التوصيل بكام؟","عايز عرض سعر"]);side();
+ const u=T();fresh();$("msgs").innerHTML="";
+ add("sys",u.sys);add("bot",u.hello);chips(u.chips);side();
 }
+applyLang();
 fresh();resetChat();
 window.__reply=reply;
 </script>
