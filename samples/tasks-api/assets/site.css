@@ -7,7 +7,7 @@
 .reqrow select,.reqrow input,.addform input,.addform select,.board-bar input,.board-bar select{font:inherit; color:var(--txt); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
 .reqrow input{flex:1; font-family:"Space Grotesk",monospace}
 select option{background:#0b1030}
-.mono,.code{font-family:"Space Grotesk",ui-monospace,monospace; font-size:13px}
+.mono,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; font-size:13px}
 .code{background:#070b22; border:1px solid var(--line); border-radius:12px; padding:12px; overflow:auto; max-height:360px; margin:0; white-space:pre-wrap; word-break:break-word; text-align:left}
 .sub{font-size:14px; margin:16px 0 6px; color:var(--muted)}
 .status{display:inline-block; font:600 14px "Space Grotesk",monospace; padding:4px 12px; border-radius:99px; margin-bottom:10px; border:1px solid var(--line)}
