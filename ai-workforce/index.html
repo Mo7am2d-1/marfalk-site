@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طاقم موظفين AI | Marfalk AI Crew</title>
+<meta name="description" content="أربعة موظفين بالذكاء الاصطناعي لشركتك الصغيرة: حجز المواعيد، المحتوى، فرز العملاء والمتقدمين، والمخزون والطلبات. جرّب كل واحد. Four AI employees for small businesses: booking, content, screening, inventory.">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--n0:#070b1d;--n1:#0b1030;--n2:#131b45;--n3:#1c2657;--cy:#6ee7f9;--cyd:#22d3ee;--vi:#a78bfa;--vid:#8b5cf6;--am:#fbbf24;--ro:#fb7185;--ink:#eef2ff;--mut:#9aa7d0;--line:rgba(140,160,220,.2);--r:22px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--n0);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+html[lang=en] body{font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--n0)}
+.mesh i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.34;animation:drift 22s ease-in-out infinite alternate}
+.mesh i:nth-child(1){background:#8b5cf6;top:-25vmax;right:-15vmax}
+.mesh i:nth-child(2){background:#22d3ee;top:20vmax;left:-25vmax;animation-delay:-8s;opacity:.22}
+.mesh i:nth-child(3){background:#fb7185;bottom:-30vmax;right:10vmax;animation-delay:-14s;opacity:.12}
+.mesh:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(140,160,220,.28) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 75%);-webkit-mask-image:linear-gradient(#000,transparent 75%);opacity:.5}
+@keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:11px 5vw;background:rgba(7,11,29,.86);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.1em}
+.brand img{width:28px;height:28px}
+.links{display:flex;gap:22px;margin-inline-start:22px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--cy)}
+.nav-r{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:13px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:99px;font-weight:700;font-size:15px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--cyd),var(--vid));color:#070b1d;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(110,231,249,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:8px 16px;font-size:13px}
+section{padding:90px 5vw;max-width:1260px;margin:0 auto}
+.eyebrow{color:var(--cy);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(38px,6.4vw,78px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,50px);line-height:1.15;font-weight:700;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--ro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(16px,1.8vw,20px);max-width:620px;margin:20px 0 28px}
+.sub{color:var(--mut);max-width:700px;margin-bottom:34px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:50px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(167,139,250,.45);background:rgba(139,92,246,.12);color:#e0d6ff;border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:18px}
+.pill b{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:18px;color:var(--mut);font-size:13px}
+.board{position:relative}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge{--a:#22d3ee;position:relative;background:linear-gradient(170deg,var(--n3),var(--n1));border:1px solid var(--line);border-top:3px solid var(--a);border-radius:20px;padding:26px 16px 16px;text-align:center;transition:transform .3s;animation:bob 6s ease-in-out infinite}
+.badge:nth-child(2){animation-delay:-1.5s;margin-top:22px}.badge:nth-child(3){animation-delay:-3s}.badge:nth-child(4){animation-delay:-4.5s;margin-top:22px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.badge .slot{position:absolute;top:9px;left:50%;width:36px;height:7px;margin-left:-18px;border-radius:9px;background:var(--n0);border:1px solid var(--line)}
+.badge .av{width:64px;height:64px;margin:6px auto 8px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 18%,var(--n1));border:2px solid var(--a);color:var(--a)}
+.badge .av svg{width:30px;height:30px}
+.badge .nm{font-size:20px;font-weight:700}
+.badge .rl{color:var(--mut);font-size:13px}
+.badge .st{margin-top:8px;font-size:12px;color:var(--a);display:inline-flex;gap:6px;align-items:center}
+.badge .st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.feed{margin-top:18px;background:var(--n1);border:1px solid var(--line);border-radius:18px;padding:12px 14px;min-height:150px;overflow:hidden}
+.feed h6{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.06em;display:flex;justify-content:space-between;margin-bottom:6px}
+.feed h6 em{font-style:normal;color:#ffe9b8;background:rgba(251,191,36,.12);padding:0 8px;border-radius:99px}
+.ev{display:flex;gap:9px;align-items:flex-start;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);animation:slide .5s both}
+.ev:last-child{border:0}
+.ev i{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}
+.ev span{color:var(--mut);margin-inline-start:auto;font-size:11.5px;flex:none}
+@keyframes slide{from{opacity:0;transform:translateY(-10px)}}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:rgba(19,27,69,.35)}
+.marq div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;color:var(--mut);font-size:15px;white-space:nowrap}
+.marq b{color:var(--cy);margin-inline-end:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+html[dir=rtl] .marq div{animation-name:mqr}
+@keyframes mqr{to{transform:translateX(50%)}}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cc{--a:#22d3ee;background:linear-gradient(180deg,rgba(28,38,87,.6),rgba(19,27,69,.5));border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.cc:hover{transform:translateY(-5px);border-color:var(--a)}
+.cc:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--a)}
+.cc .num{position:absolute;top:14px;inset-inline-end:16px;font-family:"Space Grotesk";color:var(--a);opacity:.45;font-size:34px;font-weight:700}
+.cc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 16%,var(--n1));color:var(--a);margin-bottom:14px}
+.cc .ic svg{width:28px;height:28px}
+.cc h3{font-size:22px}.cc .r{color:var(--a);font-size:13px;font-weight:700;margin-bottom:8px}
+.cc p{color:var(--mut);font-size:14.5px}
+.cc ul{list-style:none;margin:12px 0 16px}
+.cc li{font-size:14px;color:#cfd8ff;padding:4px 0;display:flex;gap:8px}
+.cc li:before{content:"›";color:var(--a);font-weight:700}
+.lanes{background:rgba(19,27,69,.5);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lane{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:9px 0}
+.lane b{font-size:14px}
+.track{position:relative;height:30px;background:var(--n1);border-radius:99px;border:1px solid var(--line);overflow:hidden}
+.seg{position:absolute;top:3px;bottom:3px;border-radius:99px;background:var(--a);color:#070b1d;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transform:scaleX(0);transform-origin:var(--o,right);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+html[dir=ltr] .seg{--o:left}
+.in .seg{transform:scaleX(1)}
+.hours{display:grid;grid-template-columns:110px 1fr;gap:12px;color:var(--mut);font-size:11.5px}
+.hours div{display:flex;justify-content:space-between}
+.cap{color:var(--mut);font-size:12.5px;margin-top:10px}
+.dbadge{display:inline-block;margin-bottom:14px;font-size:13px;color:#ffe9b8;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:6px 12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tab{--a:#22d3ee;background:var(--n1);border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;font-size:14.5px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.tab:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a)}
+.tab[aria-selected=true]{background:var(--a);color:#070b1d}
+.tab[aria-selected=true]:before{background:#070b1d}
+.panel{display:none}.panel.on{display:block;animation:slide .4s both}
+.demo{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.chat{background:var(--n1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;height:620px}
+.ch-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--n2);border-bottom:1px solid var(--line)}
+.ch-head .av{width:38px;height:38px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#070b1d;flex:none}
+.ch-head .av svg{width:20px;height:20px}
+.ch-head b{display:block;font-size:15px;line-height:1.3}.ch-head small{color:var(--mut);font-size:12px}
+.ch-head button{margin-inline-start:auto;background:none;border:1px solid #3a4a85;color:#cfd8ff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:90%;padding:9px 12px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;line-height:1.6;animation:slide .3s both}
+.m.bot{align-self:flex-start;background:var(--n2);border:1px solid #2a3670}
+.m.me{align-self:flex-end;background:#6d4fe0;color:#fff}
+.m.sys{align-self:center;background:var(--n3);color:#b6c2ee;font-size:12px;text-align:center}
+.m .t{display:block;font-size:10.5px;color:var(--mut);margin-top:2px}
+.typing{align-self:flex-start;color:var(--mut);font-size:13px;padding:4px 8px}
+.mc{background:var(--n1);border:1px solid #2a3670;border-radius:12px;padding:10px 12px;margin-top:8px;white-space:normal}
+.mc h5{font-size:14px;margin-bottom:6px;color:#fff}
+.mc table{width:100%;border-collapse:collapse;font-size:13px}
+.mc td,.mc th{padding:4px 3px;border-bottom:1px solid #2a3670;text-align:start;vertical-align:top}
+.mc th{color:var(--mut);font-weight:400}
+.mc p{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:6px}
+.mc.warn{border-color:var(--am);background:#2a2210}.mc.warn h5{color:var(--am)}
+.mc .draft{background:var(--n2);border-radius:8px;padding:8px 10px;font-size:13px;color:#e4ebff;margin-top:6px;white-space:pre-wrap}
+.tag{display:inline-block;font-size:11.5px;border-radius:99px;padding:1px 9px}
+.tag.red{background:rgba(248,113,113,.15);color:#fca5a5}.tag.grn{background:rgba(52,211,153,.15);color:#6ee7b7}.tag.yel{background:rgba(251,191,36,.15);color:var(--am)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;scrollbar-width:none}
+.chip{flex:none;background:var(--n2);border:1px solid #2a3670;color:#cfd8ff;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;display:inline-block}
+.chip:hover{border-color:var(--a)}
+.inp{display:flex;gap:8px;padding:10px 12px;background:var(--n2);border-top:1px solid #2a3670}
+.inp input{flex:1;background:var(--n1);border:0;color:var(--ink);border-radius:20px;padding:10px 14px;font:inherit;font-size:16px;outline:none;min-width:0}
+.inp button{background:var(--a);border:0;color:#070b1d;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
+.view{background:rgba(19,27,69,.55);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:14px;min-height:300px}
+.view h4{font-size:14px;color:var(--a);margin-bottom:10px;letter-spacing:.03em}
+.dec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.8}
+.dec b{color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.slots .dh{grid-column:1/-1;font-weight:700;font-size:13px;margin-top:4px}
+.sl{text-align:center;border:1px solid #2a3670;border-radius:10px;padding:5px 0;font-size:12.5px;color:#cfd8ff}
+.sl.x{opacity:.35;text-decoration:line-through}
+.sl.me{background:var(--a);color:#070b1d;border-color:var(--a);font-weight:700}
+.phone{border:1px solid var(--line);border-radius:22px;background:#0b1030;overflow:hidden}
+.phone .ph{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:13px;font-weight:700}
+.phone .ph i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--cyd))}
+.phone .img{height:150px;display:grid;place-items:center;text-align:center;padding:12px;font-size:12.5px;color:#e4dcff;background:linear-gradient(135deg,#2a1f5c,#131b45 60%,#0e3a4a)}
+.phone .cap2{padding:10px 12px;font-size:13px;white-space:pre-wrap;line-height:1.65}
+.phone .ribbon{background:rgba(251,191,36,.12);color:var(--am);font-size:12px;padding:6px 12px;text-align:center}
+.meter{height:12px;border-radius:99px;background:var(--n1);border:1px solid #2a3670;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyd),var(--am));transition:width .6s}
+.qr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #1c2657;font-size:13px;color:var(--mut)}
+.qr b{color:var(--ink)}
+.stk{display:grid;gap:8px}
+.sk{font-size:13px}
+.sk div{display:flex;justify-content:space-between}
+.bar{position:relative;height:9px;border-radius:99px;background:var(--n1);border:1px solid #2a3670;margin-top:3px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .5s}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.7}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{background:rgba(19,27,69,.55);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.rc h3{font-size:19px;margin-bottom:10px}
+.rc ul{list-style:none}.rc li{padding:6px 0;font-size:14.5px;color:#cfd8ff;display:flex;gap:10px}
+.rc.no li:before{content:"✕";color:var(--ro);font-weight:700}
+.rc.yes li:before{content:"✓";color:#34d399;font-weight:700}
+.rc.mid li:before{content:"◆";color:var(--am)}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.sp{padding:0 14px;text-align:start;position:relative}
+.sp .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--cyd),var(--vid));color:#070b1d;margin-bottom:12px;position:relative;z-index:1;font-family:"Space Grotesk"}
+.sp:not(:last-child):after{content:"";position:absolute;top:22px;inset-inline-start:60px;inset-inline-end:-14px;border-top:2px dashed var(--line)}
+.sp h4{font-size:17px;margin-bottom:4px}.sp p{font-size:14px;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cp{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:rgba(19,27,69,.45)}
+.cp.us{border-color:var(--cy);background:linear-gradient(180deg,rgba(110,231,249,.1),rgba(139,92,246,.1))}
+.cp h3{font-size:18px;margin-bottom:10px}
+.cp ul{list-style:none}.cp li{padding:5px 0;font-size:14.5px;color:#cfd8ff;display:flex;gap:8px}
+.cp li:before{content:"–";color:var(--mut)}.cp.us li:before{content:"✓";color:var(--cy);font-weight:700}
+.faq details{background:rgba(19,27,69,.55);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--cy);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mut);padding:0 0 16px}
+.cta-box{text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(139,92,246,.24));border:1px solid var(--line);border-radius:30px;padding:60px 22px}
+.cta-box p{color:var(--mut);max-width:560px;margin:10px auto 24px}
+footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--mut);font-size:13px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.mesh i,.badge,.marq div,.pill b{animation:none}.reveal{opacity:1;transform:none;transition:none}.seg{transform:none;transition:none}}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.crew{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}.links{display:none}.stepper{grid-template-columns:1fr 1fr;row-gap:26px}.sp:after{display:none}}
+@media(max-width:640px){section{padding:56px 18px}.nav{padding:10px 16px}.nav .btn{display:none}.crew,.g3,.cmp,.stepper{grid-template-columns:1fr}.chat{height:540px}.lane{grid-template-columns:78px 1fr}.hours{grid-template-columns:78px 1fr}.mesh i{filter:blur(60px)}.badge .av{width:52px;height:52px}.badge .nm{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="g-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.5 14.5l2 2 4-4"/></symbol>
+  <symbol id="g-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="g-fun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17l-6.5 8v6l-4-2v-4z"/></symbol>
+  <symbol id="g-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+ </defs>
+</svg>
+
+<header class="nav">
+ <a class="brand" href="../"><img src="../icon.svg" alt=""><span>MARFALK</span></a>
+ <nav class="links">
+  <a href="#crew" data-ar="الطاقم" data-en="The crew">الطاقم</a>
+  <a href="#demos" data-ar="جرّب بنفسك" data-en="Try it">جرّب بنفسك</a>
+  <a href="#rules" data-ar="الحدود" data-en="Guardrails">الحدود</a>
+  <a href="#onboard" data-ar="إزاي نبدأ" data-en="How we start">إزاي نبدأ</a>
+  <a href="#faq" data-ar="أسئلة" data-en="FAQ">أسئلة</a>
+ </nav>
+ <div class="nav-r">
+  <button class="lang" id="lang" aria-label="Switch language">EN</button>
+  <a class="btn sm" href="mailto:marfalkhq@gmail.com?subject=AI%20Crew" data-ar="اطلب موظفك" data-en="Request yours">اطلب موظفك</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <div>
+  <span class="pill"><b></b><span data-ar="أربعة موظفين AI للشركات الصغيرة" data-en="Four AI employees for small businesses">أربعة موظفين AI للشركات الصغيرة</span></span>
+  <h1><span data-ar="طاقم AI" data-en="An AI crew">طاقم AI</span> <span class="grad" data-ar="بيشتغل في شركتك" data-en="that works in your business">بيشتغل في شركتك</span></h1>
+  <p class="lead" data-ar="موظف بيحجز المواعيد، وموظف بيكتب محتوى السوشيال، وموظف بيفرز العملاء والمتقدمين، وموظف بيراقب المخزون والطلبات. كل واحد بيشتغل بقواعدك، وإنت اللي بتوافق على أي حاجة حساسة." data-en="One employee books appointments, one drafts your social content, one screens leads and applicants, and one watches stock and orders. Each works by your rules, and you approve anything sensitive.">موظف بيحجز المواعيد، وموظف بيكتب محتوى السوشيال، وموظف بيفرز العملاء والمتقدمين، وموظف بيراقب المخزون والطلبات. كل واحد بيشتغل بقواعدك، وإنت اللي بتوافق على أي حاجة حساسة.</p>
+  <div class="cta">
+   <a class="btn" href="#demos" data-ar="جرّب الموظفين الأربعة" data-en="Try all four">جرّب الموظفين الأربعة</a>
+   <a class="btn ghost" href="mailto:marfalkhq@gmail.com?subject=AI%20Crew" data-ar="احكيلنا عن شغلك" data-en="Tell us about your business">احكيلنا عن شغلك</a>
+  </div>
+  <p class="note" data-ar="السعر عند الطلب. ابعت نبذة قصيرة ونرد خلال 48 ساعة." data-en="Price on request. Send a short brief and we reply within 48 hours.">السعر عند الطلب. ابعت نبذة قصيرة ونرد خلال 48 ساعة.</p>
+ </div>
+ <div class="board" aria-hidden="false">
+  <div class="badges">
+   <div class="badge" style="--a:#22d3ee"><i class="slot"></i><div class="av"><svg><use href="#g-cal"/></svg></div><div class="nm" data-ar="موعد" data-en="Mawid">موعد</div><div class="rl" data-ar="حجز المواعيد" data-en="Booking">حجز المواعيد</div><div class="st" data-ar="على الوردية" data-en="On shift">على الوردية</div></div>
+   <div class="badge" style="--a:#a78bfa"><i class="slot"></i><div class="av"><svg><use href="#g-pen"/></svg></div><div class="nm" data-ar="حكاية" data-en="Hekaya">حكاية</div><div class="rl" data-ar="محتوى السوشيال" data-en="Content">محتوى السوشيال</div><div class="st" data-ar="على الوردية" data-en="On shift">على الوردية</div></div>
+   <div class="badge" style="--a:#fbbf24"><i class="slot"></i><div class="av"><svg><use href="#g-fun"/></svg></div><div class="nm" data-ar="فرز" data-en="Farz">فرز</div><div class="rl" data-ar="فرز العملاء والمتقدمين" data-en="Screening">فرز العملاء والمتقدمين</div><div class="st" data-ar="على الوردية" data-en="On shift">على الوردية</div></div>
+   <div class="badge" style="--a:#fb7185"><i class="slot"></i><div class="av"><svg><use href="#g-box"/></svg></div><div class="nm" data-ar="مخزن" data-en="Makhzan">مخزن</div><div class="rl" data-ar="المخزون والطلبات" data-en="Inventory and orders">المخزون والطلبات</div><div class="st" data-ar="على الوردية" data-en="On shift">على الوردية</div></div>
+  </div>
+  <div class="feed"><h6><span data-ar="نشاط الوردية" data-en="Shift activity">نشاط الوردية</span><em data-ar="مثال توضيحي، بيانات خيالية" data-en="Illustration, fictional data">مثال توضيحي، بيانات خيالية</em></h6><div id="feed"></div></div>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="crew">
+ <div class="eyebrow reveal" data-ar="الطاقم" data-en="The crew">الطاقم</div>
+ <h2 class="reveal" data-ar="أربع وظائف، كل واحدة لها شغل" data-en="Four jobs, each with its own work">أربع وظائف، كل واحدة لها شغل</h2>
+ <p class="sub reveal" data-ar="ابدأ بموظف واحد وزوّد بعدين. كل موظف بياخد بياناته وقواعده من شغلك إنت." data-en="Start with one and add more later. Each employee takes its data and rules from your business.">ابدأ بموظف واحد وزوّد بعدين. كل موظف بياخد بياناته وقواعده من شغلك إنت.</p>
+ <div class="crew">
+  <article class="cc reveal" style="--a:#22d3ee"><span class="num">01</span><div class="ic"><svg><use href="#g-cal"/></svg></div><h3 data-ar="موعد" data-en="Mawid">موعد</h3><div class="r" data-ar="حجز المواعيد للعيادات والصالونات" data-en="Appointments for clinics and salons">حجز المواعيد للعيادات والصالونات</div><p data-ar="بيرد على العميل ويحجز له الميعاد المتاح ويعدّله أو يلغيه." data-en="Answers the client, books an open slot, and reschedules or cancels it.">بيرد على العميل ويحجز له الميعاد المتاح ويعدّله أو يلغيه.</p><ul><li data-ar="بيعرض المواعيد الفاضية بس" data-en="Shows open slots only">بيعرض المواعيد الفاضية بس</li><li data-ar="تأكيد وتذكير قبل الميعاد" data-en="Confirmation and a reminder before the visit">تأكيد وتذكير قبل الميعاد</li><li data-ar="أي سؤال طبي بيتحوّل لإنسان" data-en="Medical questions go to a person">أي سؤال طبي بيتحوّل لإنسان</li></ul><a class="btn sm ghost" href="#demos" data-tab="booking" data-ar="جرّبه" data-en="Try it">جرّبه</a></article>
+  <article class="cc reveal" style="--a:#a78bfa"><span class="num">02</span><div class="ic"><svg><use href="#g-pen"/></svg></div><h3 data-ar="حكاية" data-en="Hekaya">حكاية</h3><div class="r" data-ar="محتوى السوشيال ميديا" data-en="Social media content">محتوى السوشيال ميديا</div><p data-ar="بيكتب مسودات بوستات وخطة أسبوع بأسلوب نشاطك، وإنت بتراجع وتنشر." data-en="Drafts posts and a weekly plan in your brand's voice. You review and publish.">بيكتب مسودات بوستات وخطة أسبوع بأسلوب نشاطك، وإنت بتراجع وتنشر.</p><ul><li data-ar="كابشن + هاشتاجات + فكرة صورة" data-en="Caption, hashtags and an image idea">كابشن + هاشتاجات + فكرة صورة</li><li data-ar="إنستجرام وتيك توك وX" data-en="Instagram, TikTok and X">إنستجرام وتيك توك وX</li><li data-ar="مفيش عروض أو آراء عملاء مخترعة" data-en="No invented offers or reviews">مفيش عروض أو آراء عملاء مخترعة</li></ul><a class="btn sm ghost" href="#demos" data-tab="content" data-ar="جرّبه" data-en="Try it">جرّبه</a></article>
+  <article class="cc reveal" style="--a:#fbbf24"><span class="num">03</span><div class="ic"><svg><use href="#g-fun"/></svg></div><h3 data-ar="فرز" data-en="Farz">فرز</h3><div class="r" data-ar="فرز العملاء والمتقدمين للوظائف" data-en="Lead and applicant screening">فرز العملاء والمتقدمين للوظائف</div><p data-ar="بيسأل الأسئلة اللي إنت حددتها، ويرتّب الطلبات بنقاط واضحة تقدر تراجعها." data-en="Asks the questions you set and ranks requests with clear points you can review.">بيسأل الأسئلة اللي إنت حددتها، ويرتّب الطلبات بنقاط واضحة تقدر تراجعها.</p><ul><li data-ar="نقاط مفهومة، مش صندوق أسود" data-en="Understandable points, not a black box">نقاط مفهومة، مش صندوق أسود</li><li data-ar="ملخص جاهز لفريق المبيعات" data-en="A ready summary for your sales team">ملخص جاهز لفريق المبيعات</li><li data-ar="مفيش رفض تلقائي: الإنسان بيقرر" data-en="No automatic rejection: a person decides">مفيش رفض تلقائي: الإنسان بيقرر</li></ul><a class="btn sm ghost" href="#demos" data-tab="screen" data-ar="جرّبه" data-en="Try it">جرّبه</a></article>
+  <article class="cc reveal" style="--a:#fb7185"><span class="num">04</span><div class="ic"><svg><use href="#g-box"/></svg></div><h3 data-ar="مخزن" data-en="Makhzan">مخزن</h3><div class="r" data-ar="المخزون والطلبات" data-en="Inventory and orders">المخزون والطلبات</div><p data-ar="بيراقب الكميات، بيسجل الطلبات، وبيجهز مسودة أمر شراء للمورد." data-en="Watches quantities, logs orders and drafts a purchase order for the supplier.">بيراقب الكميات، بيسجل الطلبات، وبيجهز مسودة أمر شراء للمورد.</p><ul><li data-ar="تنبيه لما الصنف ينزل عن الحد" data-en="Alerts when an item drops below its limit">تنبيه لما الصنف ينزل عن الحد</li><li data-ar="بيرفض طلب أكبر من المتاح" data-en="Flags orders bigger than the stock">بيرفض طلب أكبر من المتاح</li><li data-ar="أمر الشراء بيستنى موافقتك" data-en="Purchase orders wait for your approval">أمر الشراء بيستنى موافقتك</li></ul><a class="btn sm ghost" href="#demos" data-tab="stock" data-ar="جرّبه" data-en="Try it">جرّبه</a></article>
+ </div>
+</section>
+
+<section id="shift">
+ <div class="eyebrow reveal" data-ar="يوم على الوردية" data-en="A day on shift">يوم على الوردية</div>
+ <h2 class="reveal" data-ar="الطاقم شغّال والفريق بيركز في الحاجات المهمة" data-en="The crew works while your team focuses on what matters">الطاقم شغّال والفريق بيركز في الحاجات المهمة</h2>
+ <div class="lanes reveal">
+  <div class="hours"><span></span><div><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div></div>
+  <div class="lane" style="--a:#22d3ee"><b data-ar="موعد" data-en="Mawid">موعد</b><div class="track"><span class="seg" style="left:4%;width:30%" data-ar="يحجز ويذكّر" data-en="books and reminds">يحجز ويذكّر</span><span class="seg" style="left:52%;width:40%" data-ar="يرد على المواعيد" data-en="answers booking requests">يرد على المواعيد</span></div></div>
+  <div class="lane" style="--a:#a78bfa"><b data-ar="حكاية" data-en="Hekaya">حكاية</b><div class="track"><span class="seg" style="left:10%;width:26%" data-ar="يكتب مسودات" data-en="drafts posts">يكتب مسودات</span><span class="seg" style="left:62%;width:24%" data-ar="يجهز الأسبوع" data-en="plans the week">يجهز الأسبوع</span></div></div>
+  <div class="lane" style="--a:#fbbf24"><b data-ar="فرز" data-en="Farz">فرز</b><div class="track"><span class="seg" style="left:18%;width:34%" data-ar="يفرز الاستفسارات" data-en="screens inquiries">يفرز الاستفسارات</span><span class="seg" style="left:70%;width:22%" data-ar="ملخصات للفريق" data-en="summaries for the team">ملخصات للفريق</span></div></div>
+  <div class="lane" style="--a:#fb7185"><b data-ar="مخزن" data-en="Makhzan">مخزن</b><div class="track"><span class="seg" style="left:2%;width:20%" data-ar="يفحص المخزون" data-en="checks stock">يفحص المخزون</span><span class="seg" style="left:40%;width:30%" data-ar="يسجل الطلبات" data-en="logs orders">يسجل الطلبات</span><span class="seg" style="left:76%;width:20%" data-ar="مسودة شراء" data-en="drafts a PO">مسودة شراء</span></div></div>
+  <p class="cap" data-ar="رسم توضيحي لتوزيع الشغل على اليوم، مش أرقام قياس حقيقية." data-en="An illustration of how work could spread across a day, not measured results.">رسم توضيحي لتوزيع الشغل على اليوم، مش أرقام قياس حقيقية.</p>
+ </div>
+</section>
+
+<section id="demos">
+ <div class="eyebrow reveal" data-ar="جرّب بنفسك" data-en="Try it yourself">جرّب بنفسك</div>
+ <h2 class="reveal" data-ar="كل موظف شغّال قدامك" data-en="Every employee, working in front of you">كل موظف شغّال قدامك</h2>
+ <span class="dbadge" data-ar="⚠️ نسخ تجريبية بقواعد ثابتة وبيانات خيالية. مفيش عملاء أو مرضى أو مخزون حقيقي، ولا يتم إرسال أي رسالة." data-en="⚠️ Demos with fixed rules and fictional data. No real clients, patients or stock, and no message is sent.">⚠️ نسخ تجريبية بقواعد ثابتة وبيانات خيالية. مفيش عملاء أو مرضى أو مخزون حقيقي، ولا يتم إرسال أي رسالة.</span>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="booking" style="--a:#22d3ee" aria-selected="true" data-ar="موعد: حجز" data-en="Mawid: booking">موعد: حجز</button>
+  <button class="tab" role="tab" data-t="content" style="--a:#a78bfa" aria-selected="false" data-ar="حكاية: محتوى" data-en="Hekaya: content">حكاية: محتوى</button>
+  <button class="tab" role="tab" data-t="screen" style="--a:#fbbf24" aria-selected="false" data-ar="فرز: تقييم" data-en="Farz: screening">فرز: تقييم</button>
+  <button class="tab" role="tab" data-t="stock" style="--a:#fb7185" aria-selected="false" data-ar="مخزن: مخزون" data-en="Makhzan: stock">مخزن: مخزون</button>
+ </div>
+ <div class="panel on" id="p-booking" style="--a:#22d3ee"><div class="demo"><div class="chat" id="d-booking"><div class="ch-head"><div class="av"><svg><use href="#g-cal"/></svg></div><div><b data-ar="عيادة لوتس (تجريبي)" data-en="Lotus Clinic (Demo)">عيادة لوتس (تجريبي)</b><small data-ar="موعد، موظف الحجز AI" data-en="Mawid, AI booking employee">موعد، موظف الحجز AI</small></div><button data-r data-ar="محادثة جديدة" data-en="New chat">محادثة جديدة</button></div><div class="msgs"></div><div class="chips"></div><form class="inp"><input autocomplete="off"><button type="submit">➤</button></form></div><aside class="view" id="v-booking"></aside></div></div>
+ <div class="panel" id="p-content" style="--a:#a78bfa"><div class="demo"><div class="chat" id="d-content"><div class="ch-head"><div class="av"><svg><use href="#g-pen"/></svg></div><div><b data-ar="ركن القهوة (تجريبي)" data-en="Qahwa Corner (Demo)">ركن القهوة (تجريبي)</b><small data-ar="حكاية، موظف المحتوى AI" data-en="Hekaya, AI content employee">حكاية، موظف المحتوى AI</small></div><button data-r data-ar="محادثة جديدة" data-en="New chat">محادثة جديدة</button></div><div class="msgs"></div><div class="chips"></div><form class="inp"><input autocomplete="off"><button type="submit">➤</button></form></div><aside class="view" id="v-content"></aside></div></div>
+ <div class="panel" id="p-screen" style="--a:#fbbf24"><div class="demo"><div class="chat" id="d-screen"><div class="ch-head"><div class="av"><svg><use href="#g-fun"/></svg></div><div><b data-ar="فرز (تجريبي)" data-en="Farz (Demo)">فرز (تجريبي)</b><small data-ar="موظف الفرز AI" data-en="AI screening employee">موظف الفرز AI</small></div><button data-r data-ar="محادثة جديدة" data-en="New chat">محادثة جديدة</button></div><div class="msgs"></div><div class="chips"></div><form class="inp"><input autocomplete="off"><button type="submit">➤</button></form></div><aside class="view" id="v-screen"></aside></div></div>
+ <div class="panel" id="p-stock" style="--a:#fb7185"><div class="demo"><div class="chat" id="d-stock"><div class="ch-head"><div class="av"><svg><use href="#g-box"/></svg></div><div><b data-ar="ركن التقنية (تجريبي)" data-en="Tech Corner (Demo)">ركن التقنية (تجريبي)</b><small data-ar="مخزن، موظف المخزون AI" data-en="Makhzan, AI inventory employee">مخزن، موظف المخزون AI</small></div><button data-r data-ar="محادثة جديدة" data-en="New chat">محادثة جديدة</button></div><div class="msgs"></div><div class="chips"></div><form class="inp"><input autocomplete="off"><button type="submit">➤</button></form></div><aside class="view" id="v-stock"></aside></div></div>
+</section>
+
+<section id="rules">
+ <div class="eyebrow reveal" data-ar="الحدود" data-en="Guardrails">الحدود</div>
+ <h2 class="reveal" data-ar="موظف بيعرف حدوده" data-en="An employee that knows its limits">موظف بيعرف حدوده</h2>
+ <div class="g3">
+  <div class="rc yes reveal"><h3 data-ar="بيعمله لوحده" data-en="Does on its own">بيعمله لوحده</h3><ul><li data-ar="يرد من بياناتك المعتمدة" data-en="Answers from your approved data">يرد من بياناتك المعتمدة</li><li data-ar="يحجز في المواعيد الفاضية" data-en="Books into open slots">يحجز في المواعيد الفاضية</li><li data-ar="يسجّل ويلخّص ويرتّب" data-en="Logs, summarises and ranks">يسجّل ويلخّص ويرتّب</li></ul></div>
+  <div class="rc mid reveal"><h3 data-ar="بيستنى موافقتك" data-en="Waits for your approval">بيستنى موافقتك</h3><ul><li data-ar="نشر أي بوست" data-en="Publishing any post">نشر أي بوست</li><li data-ar="أمر شراء للمورد" data-en="A purchase order to a supplier">أمر شراء للمورد</li><li data-ar="القرار النهائي في العميل أو المتقدم" data-en="The final call on a lead or applicant">القرار النهائي في العميل أو المتقدم</li></ul></div>
+  <div class="rc no reveal"><h3 data-ar="مش بيعمله أبداً" data-en="Never does">مش بيعمله أبداً</h3><ul><li data-ar="يخترع أسعار أو عروض أو آراء عملاء" data-en="Invent prices, offers or reviews">يخترع أسعار أو عروض أو آراء عملاء</li><li data-ar="ينصح طبياً أو قانونياً" data-en="Give medical or legal advice">ينصح طبياً أو قانونياً</li><li data-ar="يرفض متقدم أو عميل بشكل تلقائي" data-en="Automatically reject an applicant or client">يرفض متقدم أو عميل بشكل تلقائي</li></ul></div>
+ </div>
+</section>
+
+<section id="onboard">
+ <div class="eyebrow reveal" data-ar="إزاي نبدأ" data-en="How we start">إزاي نبدأ</div>
+ <h2 class="reveal" data-ar="من أول رسالة لموظف شغّال" data-en="From first message to a working employee">من أول رسالة لموظف شغّال</h2>
+ <div class="stepper reveal">
+  <div class="sp"><div class="n">1</div><h4 data-ar="تحكيلنا" data-en="You tell us">تحكيلنا</h4><p data-ar="نشاطك، والموظف اللي محتاجه، والأسئلة اللي بتتكرر." data-en="Your business, which employee you need, and the questions that repeat.">نشاطك، والموظف اللي محتاجه، والأسئلة اللي بتتكرر.</p></div>
+  <div class="sp"><div class="n">2</div><h4 data-ar="نحدد النطاق والسعر" data-en="We scope and price">نحدد النطاق والسعر</h4><p data-ar="نرد خلال 48 ساعة، والاتفاق بيتكتب قبل أي شغل." data-en="We reply within 48 hours, and the agreement is written before any work.">نرد خلال 48 ساعة، والاتفاق بيتكتب قبل أي شغل.</p></div>
+  <div class="sp"><div class="n">3</div><h4 data-ar="نجهّز على بياناتك" data-en="We set it up on your data">نجهّز على بياناتك</h4><p data-ar="مواعيدك، منتجاتك، قواعدك، وأسلوب كلامك." data-en="Your slots, products, rules and tone of voice.">مواعيدك، منتجاتك، قواعدك، وأسلوب كلامك.</p></div>
+  <div class="sp"><div class="n">4</div><h4 data-ar="تجرّب وتراجع" data-en="You test and review">تجرّب وتراجع</h4><p data-ar="بتشوف الردود على حالات من شغلك قبل التفعيل، ونتفق على القنوات الممكنة." data-en="You see replies on cases from your business before it goes live, and we agree which channels are possible.">بتشوف الردود على حالات من شغلك قبل التفعيل، ونتفق على القنوات الممكنة.</p></div>
+ </div>
+</section>
+
+<section id="compare">
+ <div class="eyebrow reveal" data-ar="مقارنة" data-en="Compare">مقارنة</div>
+ <h2 class="reveal" data-ar="ليه مش بوت عادي؟" data-en="Why not a generic chatbot?">ليه مش بوت عادي؟</h2>
+ <div class="cmp">
+  <div class="cp reveal"><h3 data-ar="واتساب وجداول يدوية" data-en="WhatsApp and manual sheets">واتساب وجداول يدوية</h3><ul><li data-ar="كل حاجة بتعتمد على حد يفتكر" data-en="Everything depends on someone remembering">كل حاجة بتعتمد على حد يفتكر</li><li data-ar="الرد بيتأخر برا ساعات الشغل" data-en="Replies wait outside working hours">الرد بيتأخر برا ساعات الشغل</li><li data-ar="الأرقام في أكتر من مكان" data-en="Numbers live in several places">الأرقام في أكتر من مكان</li></ul></div>
+  <div class="cp reveal"><h3 data-ar="بوت عام" data-en="A generic chatbot">بوت عام</h3><ul><li data-ar="ردود عامة مش على بياناتك" data-en="Generic replies, not on your data">ردود عامة مش على بياناتك</li><li data-ar="ممكن يخترع إجابة" data-en="May invent an answer">ممكن يخترع إجابة</li><li data-ar="مفيش تحويل منظم لفريقك" data-en="No structured hand-off to your team">مفيش تحويل منظم لفريقك</li></ul></div>
+  <div class="cp us reveal"><h3 data-ar="طاقم مارفالك" data-en="Marfalk crew">طاقم مارفالك</h3><ul><li data-ar="موظف لكل وظيفة، بقواعدك" data-en="One employee per job, by your rules">موظف لكل وظيفة، بقواعدك</li><li data-ar="بيرد من بياناتك المعتمدة وبيقول لما مش متأكد" data-en="Answers from your approved data and says when unsure">بيرد من بياناتك المعتمدة وبيقول لما مش متأكد</li><li data-ar="تحويل لفريقك ومعاه ملخص" data-en="Hands off to your team with a summary">تحويل لفريقك ومعاه ملخص</li><li data-ar="السعر عند الطلب بعد تحديد النطاق" data-en="Price on request after scoping">السعر عند الطلب بعد تحديد النطاق</li></ul></div>
+ </div>
+</section>
+
+<section id="faq" class="faq">
+ <div class="eyebrow reveal" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</div>
+ <h2 class="reveal" data-ar="أسئلة قبل ما تبدأ" data-en="Questions before you start">أسئلة قبل ما تبدأ</h2>
+ <details class="reveal"><summary><span data-ar="الأمثلة اللي فوق هي المنتج النهائي؟" data-en="Are the demos above the final product?">الأمثلة اللي فوق هي المنتج النهائي؟</span></summary><p data-ar="لا. دي نسخ تجريبية بقواعد ثابتة وبيانات خيالية علشان تشوف الأسلوب. التنفيذ الفعلي بيتبني على بياناتك، ونتفق معاك على الأسلوب التقني المناسب." data-en="No. They are demos with fixed rules and fictional data so you can see the behaviour. A real setup is built on your data, and we agree the right technical approach with you.">لا. دي نسخ تجريبية بقواعد ثابتة وبيانات خيالية علشان تشوف الأسلوب. التنفيذ الفعلي بيتبني على بياناتك، ونتفق معاك على الأسلوب التقني المناسب.</p></details>
+ <details class="reveal"><summary><span data-ar="هل ده بيشيل موظفينا؟" data-en="Does this replace our staff?">هل ده بيشيل موظفينا؟</span></summary><p data-ar="لا. بياخد الشغل المتكرر، وأي حاجة محتاجة حكم أو علاقة شخصية بتتحوّل لفريقك." data-en="No. It takes the repeated work, and anything that needs judgement or a personal touch goes to your team.">لا. بياخد الشغل المتكرر، وأي حاجة محتاجة حكم أو علاقة شخصية بتتحوّل لفريقك.</p></details>
+ <details class="reveal"><summary><span data-ar="بيشتغل على أنهي قنوات؟" data-en="Which channels does it work on?">بيشتغل على أنهي قنوات؟</span></summary><p data-ar="واتساب، موقعك، أو الإيميل. بنتفق في البداية على الممكن منها حسب حالتك، ومش بنوعد بقناة قبل ما نتأكد." data-en="WhatsApp, your website or email. We agree up front which are possible for your case, and we do not promise a channel before we confirm it.">واتساب، موقعك، أو الإيميل. بنتفق في البداية على الممكن منها حسب حالتك، ومش بنوعد بقناة قبل ما نتأكد.</p></details>
+ <details class="reveal"><summary><span data-ar="لو سأله عميل حاجة مش عنده؟" data-en="What if someone asks something it does not know?">لو سأله عميل حاجة مش عنده؟</span></summary><p data-ar="مش بيخمّن. بيقول إنه مش متأكد ويحوّل لموظف من فريقك مع ملخص الموقف." data-en="It does not guess. It says it is not sure and hands over to someone on your team with a summary.">مش بيخمّن. بيقول إنه مش متأكد ويحوّل لموظف من فريقك مع ملخص الموقف.</p></details>
+ <details class="reveal"><summary><span data-ar="إيه اللي بيحصل في بياناتنا؟" data-en="What happens with our data?">إيه اللي بيحصل في بياناتنا؟</span></summary><p data-ar="بنستخدم بس اللي بتديهولنا للتجهيز. التفاصيل في صفحة الخصوصية." data-en="We use only what you give us for the setup. Details are on the privacy page.">بنستخدم بس اللي بتديهولنا للتجهيز. التفاصيل في صفحة الخصوصية.</p><p><a class="btn ghost sm" href="../privacy.html" data-ar="صفحة الخصوصية" data-en="Privacy page">صفحة الخصوصية</a></p></details>
+ <details class="reveal"><summary><span data-ar="بكام؟" data-en="How much is it?">بكام؟</span></summary><p data-ar="السعر عند الطلب، لأنه بيعتمد على عدد الموظفين والبيانات والقنوات. ابعت نبذة قصيرة ونرد خلال 48 ساعة، وبنتفق على النطاق والسعر كتابةً قبل أي شغل." data-en="Price on request, because it depends on the number of employees, the data and the channels. Send a short brief and we reply within 48 hours, and we agree scope and price in writing before any work.">السعر عند الطلب، لأنه بيعتمد على عدد الموظفين والبيانات والقنوات. ابعت نبذة قصيرة ونرد خلال 48 ساعة، وبنتفق على النطاق والسعر كتابةً قبل أي شغل.</p></details>
+</section>
+
+<section>
+ <div class="cta-box reveal">
+  <h2 data-ar="أي موظف يناسب شغلك؟" data-en="Which employee fits your business?">أي موظف يناسب شغلك؟</h2>
+  <p data-ar="احكيلنا عن نشاطك والشغل اللي بيتكرر. نرد خلال 48 ساعة، وبنتفق على النطاق والسعر كتابةً." data-en="Tell us about your business and the work that keeps repeating. We reply within 48 hours, and we agree scope and price in writing.">احكيلنا عن نشاطك والشغل اللي بيتكرر. نرد خلال 48 ساعة، وبنتفق على النطاق والسعر كتابةً.</p>
+  <a class="btn" href="mailto:marfalkhq@gmail.com?subject=AI%20Crew">marfalkhq@gmail.com</a>
+ </div>
+</section>
+</main>
+
+<footer><span>MARFALK</span><span data-ar="استوديو رقمي: ذكاء اصطناعي، بيانات، مواقع وتطبيقات وألعاب" data-en="A digital studio: AI, data, websites, apps and games">استوديو رقمي: ذكاء اصطناعي، بيانات، مواقع وتطبيقات وألعاب</span><a href="../" data-ar="الموقع الرئيسي" data-en="Main site">الموقع الرئيسي</a></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
