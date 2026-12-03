@@ -552,14 +552,15 @@
           </div>
         </div>
         <button type="submit" class="btn btn-amber" style="width:100%;margin-top:16px" data-ar="جهّز طلب العرض الخاص بي" data-en="Prepare my demo request">جهّز طلب العرض الخاص بي</button>
-        <p class="form-note" data-ar="إرسال النموذج يجهز ملخص طلبك في هذه الصفحة — انسخه أو نزّله وأرسله إلينا عبر قناتك المعتادة، وسنؤكد تاريخ بدء عرضك. لا نشارك بياناتك أبداً." data-en="Submitting prepares your request summary on this page — copy it or download it and send it to us through your usual channel, and we will confirm your demo start date. We never share your details.">إرسال النموذج يجهز ملخص طلبك في هذه الصفحة — انسخه أو نزّله وأرسله إلينا عبر قناتك المعتادة، وسنؤكد تاريخ بدء عرضك. لا نشارك بياناتك أبداً.</p>
+        <p class="form-note" data-ar="إرسال النموذج يجهز ملخص طلبك — ابعته لنا مباشرة بالإيميل من نفس الصفحة، أو انسخه أو نزّله. وسنؤكد تاريخ بدء عرضك. لا نشارك بياناتك أبداً." data-en="Submitting prepares your request summary — send it to us directly by email from this page, or copy or download it. We will confirm your demo start date. We never share your details.">إرسال النموذج يجهز ملخص طلبك في هذه الصفحة — انسخه أو نزّله وأرسله إلينا عبر قناتك المعتادة، وسنؤكد تاريخ بدء عرضك. لا نشارك بياناتك أبداً.</p>
         <div class="prepared" id="prepared" role="status">
           <h3 data-ar="طلب العرض الخاص بك جاهز" data-en="Your demo request is ready">طلب العرض الخاص بك جاهز</h3>
-          <p data-ar="إليك طلبك، تماماً كما ملأته. انسخه أو نزّله — بمجرد استلامه، نؤكد عرضك المجاني لمدة 14 يوماً." data-en="Here is your request, exactly as you filled it in. Copy it or download it — once we receive it, we confirm your free 14-day demo.">إليك طلبك، تماماً كما ملأته. انسخه أو نزّله — بمجرد استلامه، نؤكد عرضك المجاني لمدة 14 يوماً.</p>
+          <p data-ar="إليك طلبك، تماماً كما ملأته. ابعته بالإيميل وهيوصلنا مباشرة — أو انسخه أو نزّله. بمجرد استلامه، نؤكد عرضك المجاني لمدة 14 يوماً." data-en="Here is your request, exactly as you filled it in. Send it by email and it reaches us directly — or copy or download it. Once we receive it, we confirm your free 14-day demo.">إليك طلبك، تماماً كما ملأته. انسخه أو نزّله — بمجرد استلامه، نؤكد عرضك المجاني لمدة 14 يوماً.</p>
           <pre id="preparedText"></pre>
           <div class="row">
             <button type="button" class="btn btn-primary btn-small" id="copyBtn" data-ar="نسخ الطلب" data-en="Copy request">نسخ الطلب</button>
             <button type="button" class="btn btn-ghost btn-small" id="dlBtn" style="color:#fff;border-color:rgba(255,255,255,.35)" data-ar="تنزيل كملف" data-en="Download as file">تنزيل كملف</button>
+            <button type="button" class="btn btn-amber btn-small" id="emailBtn" data-ar="إرسال بالإيميل" data-en="Send by email">إرسال بالإيميل</button>
           </div>
           <p id="copyMsg" style="margin-top:10px;font-weight:700;color:var(--cyan-light)"></p>
         </div>
@@ -667,6 +668,7 @@
   var preparedText = document.getElementById("preparedText");
   var copyMsg = document.getElementById("copyMsg");
   var lastText = "";
+  var lastMailto = "";
 
   function setInvalid(id, bad){
     var el = document.getElementById(id);
@@ -718,6 +720,7 @@
       ];
     }
     lastText = lines.join("\n");
+    lastMailto = "mailto:kfammh87@gmail.com?subject=" + encodeURIComponent("AI Workforce - Free 14-Day Demo Request: " + company) + "&body=" + encodeURIComponent(lastText);
     preparedText.textContent = lastText;
     copyMsg.textContent = "";
     prepared.classList.add("show");
@@ -747,6 +750,13 @@
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(lastText).then(done, function(){ fallback(); });
     } else { fallback(); }
+  });
+
+  document.getElementById("emailBtn").addEventListener("click", function(){
+    if(lastMailto){
+      window.location.href = lastMailto;
+      copyMsg.textContent = (currentLang === "ar") ? "تم تجهيز الإيميل — اضغط إرسال في بريدك وهيوصلنا طلبك." : "Your email is ready — press Send in your mail app and your request reaches us.";
+    }
   });
 
   document.getElementById("dlBtn").addEventListener("click", function(){
